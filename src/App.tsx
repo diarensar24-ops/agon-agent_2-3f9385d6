@@ -18,6 +18,9 @@ import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 import type { Product } from './data/products';
 import './App.css';
+import AdminLogin from "./admin/AdminLogin";
+import AdminDashboard from "./admin/AdminDashboard";
+import ProtectedRoute from "./admin/ProtectedRoute";
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -105,6 +108,17 @@ function App() {
                 onWishlist={toggleWishlist}
                 wishlistIds={wishlist.map((p) => p.id)}
               />
+            }
+          />
+          <Route path="/admin" element={<AdminLogin />} />
+
+          <Route
+            path="/admin/dashboard"
+            element={
+              <ProtectedRoute>
+              <AdminDashboard />
+              </ProtectedRoute>
+              
             }
           />
           <Route path="/gallery" element={<Gallery />} />
